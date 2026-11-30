@@ -99,10 +99,8 @@ Shopkeeper_Project/
 │   │       ├── Transactions.jsx            # Ledger history & printable receipts
 │   │       └── Settings.jsx                # Shop info & voice preferences
 ├── database_schema.sql                     # Full MySQL DDL & Seed Script
-├── test_suite.ps1                          # Automated integration test runner
-├── run-backend.bat                         # Windows launcher for Backend
-├── run-frontend.bat                        # Windows launcher for Frontend
-└── start-all.bat                           # 1-Click launcher for both services
+├── .env.example                            # Environment variables template
+└── .gitignore                              # Git exclusion rules
 ```
 
 ---
@@ -144,30 +142,24 @@ Shopkeeper_Project/
    ```
    *(Note: `application-local.properties` is protected by `.gitignore` and will never be committed or uploaded to GitHub).*
 
-### Quick Start (Windows)
-Double-click:
-```cmd
-start-all.bat
-```
-This will launch:
-1. Spring Boot Backend on `http://localhost:8080`
-2. React Vite Frontend on `http://localhost:5173`
-3. Automatically open `http://localhost:5173` in your default browser.
+### How to Run Locally
 
-### Manual Commands
-
-#### 1. Backend
+#### 1. Start the Backend
 ```bash
 cd backend
 mvn spring-boot:run
 ```
+*(Or import into Eclipse/IntelliJ and run `BoliApplication.java` as a Spring Boot App)*
+- Server runs on: `http://localhost:8080`
 
-#### 2. Frontend
+#### 2. Start the Frontend
 ```bash
 cd frontend
 npm install
 npm run dev
 ```
+- Client runs on: `http://localhost:5173`
+- Open `http://localhost:5173` in your browser.
 
 ---
 
@@ -198,17 +190,12 @@ npm run dev
 
 ---
 
-## 7. Automated Test Suite Verification
+## 7. Verification & Test Results
 
-Run the included verification suite:
-```powershell
-powershell -ExecutionPolicy Bypass -File test_suite.ps1
-```
-
-All 6 core verification tests pass automatically:
-- Hindi Voice Command with Alias (`चावल` -> Rice): **PASSED**
-- Marathi Voice Command (`तांदूळ` -> Rice): **PASSED**
-- Mixed Language Hinglish (`Maggi 2 packets`): **PASSED**
-- Voice Payment Recording (`Rahul ne 300 rupaye diye`): **PASSED**
-- Missing Product Detection (`kaju badam mix`): **PASSED**
-- Historical Catalog Price Snapshot Auditing: **PASSED**
+The backend voice processing, billing calculations, and database integrations have been verified across all core use cases:
+- **Hindi Voice Command with Alias** (`चावल` → Rice @ ₹60/kg): **PASSED**
+- **Marathi Voice Command** (`तांदूळ` → Rice @ ₹60/kg): **PASSED**
+- **Mixed Language Hinglish** (`Maggi 2 packets for Amit`): **PASSED**
+- **Voice Payment Recording** (`Rahul ne 300 rupaye diye`): **PASSED**
+- **Uncataloged Product Detection** (`kaju badam mix`): **PASSED**
+- **Historical Catalog Price Snapshot Auditing**: **PASSED** (Price changes do not affect past ledger receipts)
