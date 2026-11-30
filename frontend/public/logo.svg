@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <circle cx="50" cy="50" r="46" fill="#24594B" />
+  <circle cx="50" cy="50" r="42" fill="#F7F4EC" stroke="#E8DDC9" stroke-width="2" />
+  <!-- Microphone & Ledger icon -->
+  <rect x="42" y="24" width="16" height="26" rx="8" fill="#24594B" />
+  <path d="M34 38 C34 52, 66 52, 66 38" fill="none" stroke="#24594B" stroke-width="4" stroke-linecap="round" />
+  <line x1="50" y1="52" x2="50" y2="64" stroke="#24594B" stroke-width="4" stroke-linecap="round" />
+  <line x1="38" y1="64" x2="62" y2="64" stroke="#24594B" stroke-width="4" stroke-linecap="round" />
+  <!-- Rupee Symbol accent -->
+  <circle cx="68" cy="30" r="12" fill="#C96B43" />
+  <text x="68" y="35" font-family="Arial, sans-serif" font-size="12" font-weight="bold" fill="#FFFFFF" text-anchor="middle">₹</text>
+</svg>
